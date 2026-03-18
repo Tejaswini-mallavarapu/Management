@@ -181,7 +181,7 @@ input::-webkit-inner-spin-button {
 /* =============================================================fonts ================================================*/
 @font-face {
   font-family: "CreatoDisplay";
-  src: url("../fonts/CreatoDisplay-Bold.otf") format("truetype");
+  src: url("/assets//fonts/CreatoDisplay-Bold.otf") format("truetype");
   font-weight: 700;
   font-display: swap;
   font-style: normal;
@@ -189,14 +189,14 @@ input::-webkit-inner-spin-button {
 
 @font-face {
   font-family: "CreatoDisplay";
-  src: url("../fonts/CreatoDisplay-Medium.otf")  format("truetype");
+  src: url("/assets//fonts/CreatoDisplay-Medium.otf")  format("truetype");
   font-weight: 500;
   font-display: swap;
   font-style:normal ;
 }
 @font-face {
   font-family:"CreatoDisplay" ;
-  src: url("../fonts/CreatoDisplay-Regular.otf");
+  src: url("/assets//fonts/CreatoDisplay-Regular.otf");
   font-weight: 400;
   font-display: swap;
   font-style:normal ;
@@ -216,6 +216,7 @@ input::-webkit-inner-spin-button {
       --light-gray:156, 163, 175;
 
       --text-primary: 17, 24, 39;
+      --text-secondary:107, 114, 128;
       --blue-text: 88, 63, 255;
 
       --active-approved-green-text :0, 186, 0;
@@ -224,20 +225,20 @@ input::-webkit-inner-spin-button {
 
 /* ===============================================================typography =========================================================================================================== */
 
-h2{
+h3{
   font-family: "CreatoDisplay";
   font-weight: 700;
   font-size: 25px;
 }
-h3{
+h4{
   font-family: "CreatoDisplay";
   font-weight: 700;
   font-size: 20px;
 }
 
 p{
-  font-size: 16px;
   font-family: "CreatoDisplay";
+  font-weight: 400;
 }
 /* ===============================================================Buttons===================================================== */
 .btn{
@@ -339,58 +340,71 @@ p{
 }
 
 /*================================================================ forms========================================================================================== */
-/* ================================================================models======================================================================= */
 
-
-/* ===============================================================global================================================================== */
-/* CONTAINER */
-.container,
+ /* ===============================================================global================================================================== */
+body {
+   background: rgba(var(--container-background),1);
+}
+ 
 .container-fluid {
   width: 100%;
   margin: 0 auto;
-  background: rgba(var(--container-background),1);
+ 
 }
+ 
 .container-fluid {
-  padding: 0px 32px;
+  padding: 0px 25px;
 }
-@media (max-width: 576px) {
-  .container {
-    max-width: 90%;
-    margin: 0 auto;
-  }
+ 
+.container {
+  width: 100%;
+  max-width: 1390px;
+  margin: 0 auto;
+  height: auto;
+  padding: 0 16px;
 }
-@media (min-width: 576px) {
-  .container {
-    max-width: 540px;
-  }
-}
-@media (min-width: 768px) {
-  .container {
-    max-width: 720px;
-  }
-}
-@media (min-width: 992px) {
-  .container {
-    max-width: 960px;
-  }
-}
-@media (min-width: 1200px) {
-  .container {
-    max-width: 1140px;
-  }
-}
-@media (min-width: 1400px) {
+
+
+@media (max-width: 1440px) {
   .container {
     max-width: 1390px;
   }
 }
-
-.container-fulid {
-  width: 100%;
-  max-width: 100%;
-  margin: 0px auto;
-  display: flex;
-  justify-content: space-between;
+ 
+/* 1200px */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 1100px;
+  }
+}
+ 
+/* 1024px */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+}
+ 
+/* 992px */
+@media (max-width: 992px) {
+  .container {
+    max-width: 720px;
+  }
+}
+ 
+/* 768px */
+@media (max-width: 768px) {
+  .container {
+    max-width: 540px;
+  }
+}
+ 
+/* Mobile */
+@media (max-width: 576px) {
+  .container {
+    max-width: 100%;
+    padding: 0 12px;
+  }
 }
 
 /* =================login-page==================== */
@@ -401,37 +415,202 @@ p{
   width: 1320px;
   max-width: 100%;
 }
-.login-container .login{
+.login{
   width: 100%;
   background: rgba(var(--main-white));
   border-radius: 57px;
   padding: 56px;
   margin: 0 auto;
   box-shadow: 0px 13px 20px 0px rgba(var(--text-primary) 0.08);
-}
 
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
 .login .login-left{
-  width: 586px;
-  max-width: 100%;
-  background: rgba(var(--blue-text),1);
+  max-width: 586px;
+  width: 100%;
+  /* background: rgba(var(--blue-text),1); */
   border-radius: 57px;
   padding: 60px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
 }
-.login .login-left h1{
+.login .login-left .login-text{
+  max-width: 439px;
+  padding-top: 10px;
+}
+.login .login-left .login-text h1{
   font-family: "CreatoDisplay";
   font-weight: 700;
   font-size: 54px;
-  padding-top: 10px;
   color: rgba(var(--main-white),1);
   line-height: 69px;
 }
-.login .login-left h1 .highlight {
+.login .login-left .login-text h1 .highlight {
   position: relative;
   display: inline-block;
 }
-.login .login-left p{
+.login .login-left .login-text h1 .highlight .curve {
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 15px;
+}
+.login .login-left .login-text p{
+  padding-top: 30px;
   color: rgba(var(--main-white),1);
   line-height: 31px;
   /* padding-right: 68px; */
   /* max-width: 398px; */
 }
+/*
+.login .login-left .login-image{
+  align-self: center;
+  padding-bottom: 3px;
+}
+.login .login-left .login-image .man-img{
+  max-width: 348px;
+  position: relative;
+} */
+/* .login .login-left .login-image .blur{
+  position: absolute;
+  max-width: 337px;
+  width: 100%;
+  height: 337px;
+  background: rgba(var(--main-white),1);
+  backdrop-filter: blur(400px)
+
+} */
+
+.login .login-right{
+  max-width: 464px;
+  width: 100%;
+  padding-top: 42px;
+  display:flex ;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.login .login-right .login-right-head{
+  display:flex ;
+  max-width: 330px;
+  flex-direction: column;
+  align-items: center;
+}
+/* 
+.login-container .login .login-right .login-right-head .logo{
+  
+} */
+
+.login .login-right .login-right-head h2{
+  font-family: "CreatoDisplay";
+  font-weight: 700;
+  font-size: 36px;
+  color: rgba(var(--text-primary),1);
+  padding: 49px 0px 15px 0px;
+}
+.login .login-right .login-right-head p{
+  font-size: 14px;
+  color: rgba(var(--text-secondary),1);
+  text-align: center;
+  line-height: 25px;
+}
+
+.login .login-right .login-form {
+  width: 100%;
+  max-width: 464px;
+}
+
+
+.login .login-right .login-form .input-box {
+  background: rgba(var( --light-gray),0.14);
+  border-radius: 16px;
+
+  display: flex;
+  align-items: center;
+  padding: 0 23px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Input */
+.login .login-right .login-form .input-box input {
+  width: 100%;
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 23px 0px;
+  font-size: 16px;
+  color: #333;
+  padding-left: 10px;
+}
+
+/* Placeholder */
+.login .login-right .login-form .input-box input::placeholder {
+  font-family: "CreatoDisplay";
+  color: rgba(var(--light-gray),1);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 23px;
+
+}
+
+.login .login-right .login-form .input-box .input-icon {
+  font-size: 20px;
+  color: #9aa0a6;
+}
+
+ .login .login-right .login-form .input-box .eye-icon {
+  font-size: 20px;
+  color: #9aa0a6;
+  cursor: pointer;
+}
+
+.login .login-right .login-form .input-box:focus-within {
+  border: 2px solid #6c63ff;
+  background: #fff;
+}
+.login .login-right .login-form .rules{
+  padding:0px 0px 45px 8px;
+}
+.login .login-right .login-form .rules p{
+  font-family: "CreatoDisplay";
+  padding-bottom: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  color: rgba(var(--text-primary),1);
+}
+.login .login-right .login-form .rules ul li{
+  list-style-type: disc;
+  list-style-position: inside;
+
+  font-family: "CreatoDisplay";
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  color: rgba(var(--text-secondary),1);
+}
+.login .login-right .login-form .login-btn{
+  width: 100%;
+  padding: 24px;
+  border-radius: 16px;
+  color: rgba(var(--main-white),1);
+  background: rgba(var(--light-gray),1);
+  cursor: pointer;
+  font-family: "CreatoDisplay";
+  font-weight: 700;
+  font-size: 18px;
+}
+.login .login-right >span{
+  font-family: "CreatoDisplay";
+  font-weight: 400;
+  font-size: 12px;
+  color: rgba(var(--text-secondary),1);
+  padding-top: 47px;
+}
+
